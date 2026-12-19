@@ -1,4 +1,4 @@
-adafruit-circuitpython-ads1x15==3.0.5
+adafruit-circuitpython-ads1x15==3.0.6
 adafruit-circuitpython-ahtx0==1.0.30
 adafruit-circuitpython-dht==4.0.12
 adafruit-circuitpython-ens160==1.1.2
