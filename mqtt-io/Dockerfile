@@ -5,21 +5,25 @@ FROM ${BUILD_FROM}
 # Set shell
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-# Copy Python requirements file and patches
+# Copy Python requirements file
 COPY requirements.txt /tmp/
-COPY patches/ /tmp/patches/
 
 # Setup base
 # hadolint ignore=DL3003,DL3042
 RUN \
     apk add --no-cache --virtual .build-dependencies \
         build-base=0.5-r4 \
+        eudev-dev=3.2.15-r1 \
         git=2.56.1-r0 \
         libffi-dev=3.8.3-r0 \
+        libusb-dev=1.0.30-r0 \
+        linux-headers=7.2.1-r0 \
         py3-wheel=0.48.0-r0 \
         python3-dev=3.14.11-r0 \
     \
     && apk add --no-cache \
+        eudev-libs=3.2.15-r1 \
+        libusb=1.0.30-r0 \
         py3-bcrypt=5.0.0-r1 \
         py3-cryptography=50.0.0-r0 \
         py3-packaging=26.3-r0 \
@@ -27,9 +31,6 @@ RUN \
         python3=3.14.11-r0 \
     \
     && pip install -r /tmp/requirements.txt \
-    \
-    && patch -p1 -d "$(python3 -c 'import mqtt_io, pathlib; print(pathlib.Path(mqtt_io.__file__).parent.parent)')" \
-        < /tmp/patches/0001-replace-pkg-resources-with-importlib-metadata.patch \
     \
     && find /usr \
         \( -type d -a -name test -o -name tests -o -name '__pycache__' \) \
